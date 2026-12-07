@@ -4,7 +4,7 @@ Tên nhóm: HoangXuanLinh (cá nhân) · Lớp: L3B · Repo: K5-L3B-Track3-Day21
 
 | STT | Họ và tên | MSSV | Vai trò | Đã nộp link LMS |
 |---|---|---|---|---|
-| 1 | Hoàng Xuân Linh (trưởng nhóm) | 2A202604017 | Làm toàn bộ CP1–CP4 (bài cá nhân) | có |
+| 1 | Hoàng Xuân Lĩnh | 2A202604017 | Làm toàn bộ (bài cá nhân) | có |
 
 # Cá nhân
 
