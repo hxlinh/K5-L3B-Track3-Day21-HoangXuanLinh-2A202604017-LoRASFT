@@ -43,5 +43,7 @@ Template nằm trong GGUF (`template_in_gguf: true`), format vẫn 1.00. Mỗi f
 |---|---|
 | export `--no-template-kwargs` (30 task) | f16 / Q8_0 / Q4_K_M: 0.97 → 0.17 / 0.13 / 0.33 |
 | `q_proj,v_proj` r=70 (10,035,200 tham số) vs all-linear r=16 (10,092,544) | tool 0.97 → 0.92 · SQL 0.28 → 0.25 |
+| train cả hai contract (1407 row, cùng config) vs chỉ tool | tool 0.97 → 0.98 · SQL zero: base 0.00 / few 0.17 → adapted 0.97 · SQL few: 0.83 |
 
 Không gửi `enable_thinking=false`, template trong GGUF bật thinking và bỏ khối `<think>` rỗng, nên prompt không còn là prefix của text train: token sinh ra mỗi lượt tăng khoảng 93 → 226–304, gần chạm giới hạn 160 token mỗi lần gọi, và đa số lượt hỏng vì "không có câu trả lời cuối", không có lỗi nào được báo. Bản chỉ-attention có loss gần như trùng all-linear nhưng hỏng 8/180 lượt so với 2/180 (dừng giữa chừng), cùng chiều với "LoRA Without Regret"; chênh 3/60 task với một seed chỉ là gợi ý.
+Train cả hai contract: tool không bị kéo xuống (0.98, khác 0.97 một task), còn SQL được train thật thì vượt xa base tốt nhất (few 0.17; zero 0.00 vì sai format 180/180) với 299 so với 1816 token / task giải được. Lúc này LogiX không còn contract nào chưa train, nên "regression" chỉ đo được hai thứ: nhiễu chéo giữa hai contract (tool 0.97 → 0.98: không có) và độ bền với prompt lệch khỏi lúc train (SQL few 0.83 < zero 0.97: các ví dụ few-shot làm prompt không còn giống text train). Regression thật, tức năng lực ngoài hai contract, cần một benchmark thứ ba không train mà lab không có; tôi chưa đo được điều đó.
